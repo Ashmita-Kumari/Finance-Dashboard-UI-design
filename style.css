@@ -1,0 +1,313 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f3eef3;
+  font-family: "Times New Roman", Times, serif;
+  overflow-x: hidden;
+}
+
+/* -----------------container------------------------ */
+.container {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 220px 1fr 260px;
+  gap: 10px;
+  min-height: 100vh;
+}
+
+/* ------------------------------aside----------------------------- */
+aside {
+  width: 220px;
+  height: 100vh;
+  background: rgba(255,255,255,0.9);
+  position: sticky;
+  top: 0;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+}
+.top .logo .logo-text{
+  color: rgb(252, 18, 154);
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: black;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  background: linear-gradient(135deg, pink, lightblue);
+}
+
+.sidebar .num {
+  background: hotpink;
+  color: white;
+  padding: 3px 7px;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+/* ---------------------------------main------------------------ */
+main {
+  padding: 9px;
+}
+
+main h1 {
+  margin-bottom: 15px;
+}
+
+/* ------------------------------cards--------------------------- */
+.insights {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.cards {
+  background: white;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid pink;
+  transition: 0.3s;
+}
+
+.cards:hover {
+  background:linear-gradient(to right bottom, rgb(235, 149, 209) ,rgb(248, 219, 241), rgb(137, 208, 241));
+  transform: translateY(-5px);
+}
+
+
+.cart-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+#icon-box {
+  font-size: 24px;
+  padding: 6px;
+  background: rgba(255,0,150,0.2);
+  border-radius: 8px;
+}
+
+.green {
+  color: rgb(50, 241, 50);
+}
+
+/* -------------------------------middle-section- charts ------------------------ */
+.charts-1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.charts-1 div {
+  flex: 1 1 250px;
+  max-width: 100%;
+}
+
+
+/* ---------------------------transaction history----------- */
+
+.transaction-detail-sec {
+  margin-top: 15px;
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+  margin-bottom: 0%;
+
+}
+
+table {
+  margin-top: 5px;
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+}
+
+thead {
+  background: linear-gradient(135deg, pink, rgb(221, 59, 194,0.3), rgb(185, 225, 238));
+}
+
+th, td {
+  padding: 10px;
+  text-align: left;
+}
+#red{
+  color: red;
+}
+#green{
+  color: green;
+  font-weight: 700;
+}
+tbody tr {
+  border-bottom: 1px solid #ddd;
+}
+
+tbody tr:hover {
+  background: rgba(241, 161, 174, 0.2);
+}
+
+/* ----------------------------right-side----------------------------------------- */
+
+.right {
+  width: 100%;
+}
+
+.top-2 {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+}
+
+.upper-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#photo-profile {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.right-side {
+  width: 100%;
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* ----------------------user-card---------------------------- */
+
+.user-card {
+  width: 100%;
+  max-width: 260px;
+  padding: 14px;
+  border-radius: 15px;
+  background: linear-gradient(115deg, rgb(245, 92, 176),rgba(252, 17, 220, 0.3), rgb(126, 218, 248));
+  color: white;
+  
+}
+#visa{
+display: flex;
+flex-direction: row-reverse;
+font-family: Arial, Helvetica, sans-serif;
+}
+.card-name{
+  display: flex;
+  justify-content: space-between;
+}
+
+
+/* -------------------------responsive-------------------------------- */
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 70px 1fr 200px;
+  }
+
+  aside {
+    width: 70px;
+  }
+
+  .sidebar a h4 {
+    display: none;
+  }
+
+  .sidebar a {
+    justify-content: center;
+  }
+
+  .insights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .right {
+    display: block;
+  }
+}
+/* ---------------------mobile---------------------- */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    position: fixed;
+    left: -100%;
+    width: 220px;
+    height: 100vh;
+    /* background: white; */
+    z-index: 1000;
+  }
+
+  aside.active {
+    left: 0;
+  }
+
+  main {
+    width: 100%;
+  }
+
+  .right {
+    width: 100%;
+    display: block;
+  }
+
+  .right-side {
+    width: 100%;
+  }
+
+  .insights {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-1 {
+    flex-direction: column;
+  }
+}
+
+.middle-section{
+  display: flex;
+gap: 1rem;
+}
+
+.right-middle-section {
+  gap: 0.3rem;
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.8rem;
+}
+.card-section h2 {
+  margin-bottom: 10px;
+}

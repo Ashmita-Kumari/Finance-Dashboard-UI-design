@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Artifika&family=Bitcount+Ink:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- chart start -->
+ <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+      google.charts.load("current", {packages:["corechart"]});
+      google.charts.setOnLoadCallback(drawChart);
+      function drawChart() {
+        var data = google.visualization.arrayToDataTable([
+          ['Task', 'Amount'],
+          ['Shopping',     2000],
+          ['Eat',      1500],
+          ['Travel',  900],
+          ['Movie', 200],
+          ['other',    300]
+        ]);
+
+        var options = {
+          title: 'All Expense',
+          pieHole: 0.4,
+        };
+
+        var chart = new google.visualization.PieChart(document.getElementById('donutchart'));
+        chart.draw(data, options);
+      }
+    </script>
+    <!-- chart end  -->
+
+    <!-- for line chart start  -->
+       <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+      google.charts.load('current', {'packages':['corechart']});
+      google.charts.setOnLoadCallback(drawChart);
+
+      function drawChart() {
+        var data = google.visualization.arrayToDataTable([
+          ['Month', 'Earning', 'spending'],
+          ['Jan',  1000,      400],
+          ['Mar',  1200,      460],
+          ['May',  1260,       1120],
+          ['July',  1660,       1120],
+          ['Sept',  1760,       1020],
+          ['Nov',  2960,       920],
+          ['Dec',  3260,       820]
+          
+        ]);
+
+        var options = {
+          title: 'Transaction Overview',
+          curveType: 'function',
+          legend: { position: 'bottom' }
+        };
+
+        var chart = new google.visualization.LineChart(document.getElementById('curve_chart'));
+
+        chart.draw(data, options);
+      }
+    </script>
+    <!-- for line chart end -->
+
+    <!-- area chart start -->
+      <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+      google.charts.load('current', {'packages':['corechart']});
+      google.charts.setOnLoadCallback(drawChart);
+
+      function drawChart() {
+        var data = google.visualization.arrayToDataTable([
+          ['Amount',  'Income', 'Expenses'],
+          ['Mon', 8.4,         7.9],
+          ['Tue',     6.9,         6.0],
+          ['wed',        7.5,         5.4],
+          ['Th',        7.5,         6.4],
+          ['Fr',        8.5,         6.1],
+          ['Sat',      5.4,         6.2]
+        ]);
+
+        var options = {
+          title: 'Total Balance\'',
+          vAxis: {title: 'Accumulated Rating'},
+          isStacked: true
+        };
+
+        var chart = new google.visualization.SteppedAreaChart(document.getElementById('chart_div'));
+
+        chart.draw(data, options);
+      }
+    </script>
+     <!-- area chart end  -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <title>Dashbord</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+<!-- -------------body----------------------------- -->
+  <body>
+    <div class="container">
+      <!-- aside section code  -->
+      <aside>
+        <div class="top">
+          <div class="logo">
+            <h2>F<span class="logo-text">Inance</span></h2>
+          </div>
+
+          <div class="close"> 
+           <span class="material-symbols-outlined">close</span>
+          </div>
+        </div>
+        <!-- top section end -->
+
+
+<!-- ----------------------------sidebar---------------------------------- -->
+        <div class="sidebar">
+
+          <!-- sidebar items  -->
+          <a href="#">
+            <span class="material-symbols-outlined">dashboard</span>
+            <h4>Dashboard</h4></a>
+
+          <a href="#">
+            <span class="material-symbols-outlined">analytics</span>
+            <h4>Analytics</h4></a>
+
+          <a href="#">
+            <span class="material-symbols-outlined">wallet</span>
+            <h4>Wallet</h4>
+          <span class="num">3</span></a>
+
+            <a href="#">
+            <span class="material-symbols-outlined">swap_vert</span>
+            <h4>Transactions</h4><span class="num">1</span></a>
+
+          <a href="#">
+            <span class="material-symbols-outlined">insights</span>
+            <h4>Insights</h4></a>
+
+          <a href="#">
+            <span class="material-symbols-outlined">update</span>
+            <h4>Updates</h4></a>
+           <a href="#">
+            <span class="material-symbols-outlined">help</span>
+            <h4>Help & Support</h4></a>
+          <a href="#">
+            <span class="material-symbols-outlined">settings</span>
+            <h4>Settings</h4></a>
+          
+          <a href="#">
+            <span class="material-symbols-outlined" id="logout-btn">logout</span>
+            <h4>logout</h4></a>
+        </div>
+      </aside>
+      <!-- aside end  -->
+
+
+
+
+
+      <!-- ------------main section start----------------  -->
+      <main>
+       <h1>Dashboard</h1>
+    
+       <div class="insights">
+        <!-- start cords sction-->
+        <div class="cards">
+          <div class="cart-top">
+            <span class="material-symbols-outlined" id="icon-box">account_balance_wallet</span>
+            <h2>$15,340</h2>
+            <small class="green"> 
+            <span class="material-symbols-outlined" id="trends">↗</span>+4.1% </small></div>
+          <div class="cart-bottom">
+            <h3>Total Balance</h3> <h6>...</h6>
+             </div>  </div>
+             
+             <!-- card-2  -->
+               <div class="cards">
+          <div class="cart-top">
+            <span class="material-symbols-outlined" id="icon-box">attach_money</span>
+            <h2>$5,340</h2>
+            <small class="green"> 
+            <span class="material-symbols-outlined" id="trends">↗</span>+3.1% </small></div>
+          <div class="cart-bottom">
+            <h3>Monthly Income</h3> <h6>...</h6>
+             </div>  </div>
+             <!-- card-3  -->
+
+              <div class="cards">
+          <div class="cart-top">
+            <span class="material-symbols-outlined" id="icon-box">money_off</span>
+            <h2>$2,450</h2>
+            <small class="green"> 
+            <span class="material-symbols-outlined" id="trends">↗</span>+6.1% </small></div>
+          <div class="cart-bottom">
+            <h3>Monthly Expenses</h3> <h6>...</h6>
+             </div>  </div>
+
+              <div class="cards">
+          <div class="cart-top">
+            <span class="material-symbols-outlined" id="icon-box">savings</span>
+            <h2>$740</h2>
+            <small class="green"> 
+            <span class="material-symbols-outlined" id="trends">↗</span>+0.9% </small></div>
+          <div class="cart-bottom">
+            <h3>Savings</h3> <h6>...</h6>
+             </div></div>
+
+             </div>
+<!-- -----------------charts------------------------ -->
+             <div class="middle-section">
+              <div class="charts-1">
+                <div id="curve_chart" style="width: 400px; height: 200px" class="chart"></div>
+                  <div id="chart_div" style="width: 400px; height: 200px;" class="chart"></div>
+              </div>
+             </div>
+        <!-- end cards -->
+       <!-- end insights -->
+
+
+ <!-- ------------------transaction-detail-------------------------- -->
+        <div class="transaction-detail-sec">
+          <h2>Transactions History </h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+         
+        <tbody>
+          <tr>
+            <td>2026-04-2</td>
+            <td id="green">+$5000</td>
+            <td>Salary</td>
+            <td>Income</td>
+          </tr>
+        </tbody>
+      
+          <tbody>
+          <tr>
+            <td>2026-03-23</td>
+            <td id="red">-$1200</td>
+            <td>Groceries</td>
+            <td>Expense</td>
+          </tr>
+        </tbody>
+
+           <tbody>
+          <tr>
+            <td>2026-03-12</td>
+            <td id="red">-$800</td>
+            <td>Utilities</td>
+            <td>Expense</td>
+          </tr>
+        </tbody>
+
+         <tbody>
+          <tr>
+            <td>2026-03-1</td>
+            <td id="green">+$2500</td>
+            <td>Freelance</td>
+            <td>Income</td>
+          </tr>
+        </tbody>
+      </table></div>
+      </main>
+    
+      <!-- -------------------right side section start -------------->
+
+      <div class="right">
+       <div class="top-2">
+        <div class="upper-menu">
+          <span class="material-symbols-outlined menu-btn">menu</span>
+      
+        <div class="profile">
+          <div class="info">
+           <h3> <b>Ashmita</b></h3>
+         </div> </div>
+          <div class="profil-photo">
+            <img src="./images/WhatsApp Image 2025-01-15 at 17.58.58_b506940a.jpg" alt="img" id="photo-profile">
+          </div>
+        </div>
+        <!-- end top section  -->
+
+
+        <!-- ------------right side section-----------------------  -->
+         <div class="right-side">
+
+          <div class="card-section">
+            <h2 >My Cards</h2>
+            <div class="user-card">
+          
+          <div class="card-container">
+              <div class="card-logo">
+                <h1 id="visa">VISA</h1>
+              </div>
+            <h1>$21,189</h1>
+            <div class="card-id">
+               <h3>4127 1234 5XX</h3>
+              <div class="card-name"> <h6>ASHMITA KUMARI</h6>
+              <p>01/26</p></div>
+            </div>
+
+
+           </div>
+
+          </div>
+          <div class="right-middle-section">
+      <div class="cards">
+          <div class="cart-top">
+            <span class="material-symbols-outlined" id="icon-box">attach_money</span>
+            <h2>$1040</h2>
+            <small class="green"> +3.1% </small></div>
+          <div class="cart-bottom">
+            <h3>Health Insurance</h3> <h6>...</h6>
+             </div>  </div>
+
+               <div class="cards">
+          <div class="cart-top">
+            <span class="material-symbols-outlined" id="icon-box">attach_money</span>
+            <h2>$2,340</h2>
+            <small class="green">  +4.1% </small></div>
+            
+          <div class="cart-bottom">
+            <h3>Loan Amount</h3> <h6>...</h6>
+             </div>  </div>
+             </div>
+
+          <div class="chart-pie">
+               <div id="donutchart" style="width: 250px; height: 180px;" class="chart" itemid="pie-chart"></div>
+</div>
+<!-- --------------right side end -------------------->
+</div> 
+        
+  </body>
+  <script src="script.js"></script>
+</html>
